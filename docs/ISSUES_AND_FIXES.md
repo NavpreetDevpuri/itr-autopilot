@@ -108,6 +108,74 @@ blocking, `errCtg "B"` = advisory. Fixes live in `itr_auto/complete.py`,
   `--raw <file>` to validate an **unmodified** portal download byte-for-byte
   (valid digest → real schema validation, no `Digest_Invalid` wall).
 
+### 17. Capital gains (Schedule 112A) shows 0 — missing per-scrip line items
+- **Cause**: the portal computes the 112A gain from the **rows** in
+  `Schedule112A.Schedule112ADtls`, not from the summary totals. If that array is
+  empty (only `SaleValue112A` / `Balance112A` set), it treats 112A as empty and
+  renders the **whole** capital-gains schedule as 0 — the LTCG silently vanishes.
+- **Fix** (`build_payload.apply_capital_gains`): always emit at least one detail
+  row. Lots bought after 31-Jan-2018 need no grandfathering, so a single
+  **consolidated** row (`ISINCode: "INNOTREQUIRD"`, `ShareUnitName: "CONSOLIDATED"`)
+  is valid. For FY25-26 every transfer is on/after 23-Jul-2024, so the whole gain
+  sits in the **12.5% "AE"** bucket (`Balance112AAE`, `BalanceCGTransferAE`,
+  `CurrYrLosses.InLtcg12_5Per`). The quarter-wise `AccruOrRecOfCG` is filled too
+  (drives 234C only; nil here).
+- **Heads-up — loss interaction (important)**: if you have a current-year
+  business/F&O **loss**, Schedule CYLA sets that loss off against this LTCG
+  (a business loss *may* be set off against capital gains, s.71). So reporting a
+  small LTCG **reduces your carried-forward loss by the LTCG amount**. There is
+  **no current-year tax change** (LTCG ≤ ₹1.25L is tax-free regardless), but you
+  "spend" that much carry-forward. Still report it — the sale is in your AIS and
+  omitting it invites a mismatch notice.
+
+### 18. Schedule 112A CSV upload fails with `common.errors.csv_row_skip`
+- **Symptom**: the "Upload CSV" on Schedule 112A silently drops every row and
+  toasts `common.errors.csv_row_skip`; nothing populates.
+- **Root cause (confirmed from the portal JS, `foreturnsay26`)**: the uploader
+  keeps a row **only if** `row.length == expectedFieldCount`; otherwise it emits
+  `csv_row_skip` and discards it. It then commits values **positionally**
+  (`setJsonDataByKey(field[i], row[i])`) and stores the **raw** cell.
+  Two things follow:
+  1. **Column count must be exact.** For **AY 2026-27** the ITR-3 Schedule 112A
+     grid has **14 columns** and the old **"1b. Share/Unit Transferred
+     (Before/on-or-after 23rd July 2024)"** column is **removed** — the entire
+     FY 2025-26 is after 23-Jul-2024, so every lot is implicitly "on/after"
+     (12.5%). Last year's file had 15 columns **+ a trailing comma** (16 cells)
+     → every row skipped. This is the change vs last year's template.
+  2. **Column 1a is a code, not the dropdown text.** The cell is stored raw into
+     `ShareOnOrBefore`, whose schema values are `"AE"` / `"BE"`
+     (After / On-or-Before 31-Jan-2018). Emit the code.
+- **Header** must contain the portal's exact field labels (it checks each
+  expected label is present); extra columns don't fail the header check but they
+  break the row-length test. Note col 14 uses a real minus sign `−` (U+2212).
+- **Fix**: `ay_2026_2027/generate_112A_csv.py` now reads the 14 labels straight
+  from the portal i18n and emits exactly 14 positional columns (code in 1a, no
+  1b, no trailing comma).
+- **API note**: the CSV upload and the `save` API write the **same** JSON model
+  (`Schedule112A.Schedule112ADtls`). So once a CSV upload populates + saves the
+  grid, `--view` returns the portal's exact stored structure, which we can then
+  reproduce via the API alone (see #19).
+
+### 19. API-injected 112A renders 0 — we were sending last year's (AY25) schema
+- **Symptom**: after `--send`, Schedule CG / 112A shows **0** in the UI and
+  preview, even though the save succeeds and `--view` shows the numbers.
+- **Root cause (found by diffing `--view` against a CSV-populated draft)**: our
+  builder carried **AY 2025-26 fields that AY 2026-27 removed**. When the AY26
+  Angular UI loads a draft containing them, the CG/112A binding misfires and
+  recomputes 0. The stale fields were:
+  - row: `ShareTransferredOnOrBefore` (the old "1b" column)
+  - `Schedule112A` summary: `Balance112ABE`, `Balance112AAE`, `TotalBalance112A`
+  - `ScheduleCGFor23…SaleOfEquityShareUs112A`: `…TransferBE`, `…TransferAE`,
+    `DeductionUs54F`, `DeductionUs54FBE`, `DeductionUs54FAE`
+- **Confirmed not the cause**: `confirmSchJSON` flags were already correct
+  (`ScheduleCGFor23` and `Schedule112A` both `isSelected=isConfirmed=true`).
+- **Fix** (`build_payload.apply_capital_gains`): emit exactly what the portal
+  itself stores after a CSV upload — a trimmed **8-field** `Schedule112A`
+  summary, a **14-field** detail row (no `ShareTransferredOnOrBefore`), and a
+  **2-field** `SaleOfEquityShareUs112A` = `{BalanceCG, CapgainonAssets}`. This
+  is the general rule for the API: **mirror the CSV-produced structure, don't
+  carry forward removed fields**.
+
 ## E. Non-blocking advisories (Category B/D) — safe to proceed
 
 At **upload-level validation** the portal may show *"Category of Defect B/D — You

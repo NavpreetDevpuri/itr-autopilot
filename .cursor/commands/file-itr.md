@@ -8,11 +8,13 @@ lives in the git-ignored `private/` folder).
 ## Before you start
 1. Read `docs/DOCUMENTS_NEEDED.md`, `docs/FILING_GUIDE.md`, and `private/input.example.yaml`
    so you know every field and where its number comes from.
-2. Make sure `private/input.yaml` exists (`cp private/input.example.yaml private/input.yaml`
-   if not) and `private/.env` exists (`cp .env.example private/.env`).
+2. **Pick the profile** (one folder per person). Ask whose return this is and use a
+   snake_case name (e.g. `navpreet_singh_devpuri`); `python -m itr_auto.cli --list-profiles`
+   shows existing ones. Create it if missing:
+   `name=<snake_name>; mkdir -p "private/$name/documents" "private/$name/submissions"; cp private/input.example.yaml "private/$name/input.yaml"; cp .env.example "private/$name/.env"`
 3. Tell the user, in one short paragraph, what you'll do: ask a few questions,
-   fill `private/input.yaml`, validate it against the portal, and save a **draft**
-   they'll review and submit themselves.
+   fill `private/<profile>/input.yaml`, validate it against the portal, and save a
+   **draft** they'll review and submit themselves.
 
 ## How to interview
 Ask **one topic at a time**, in plain English, using multiple-choice where it
@@ -44,19 +46,21 @@ apply. Suggested order and phrasing:
 10. **Audit answers** — usually: 44AA yes, 44AB no, only-presumptive no, turnover
     range, cash ≤5%. Confirm rather than over-explain.
 
-Write answers into `private/input.yaml` as you go (edit the file, keep the
-comments). Don't invent numbers — if unsure, ask again or leave a clear `TODO`.
+Write answers into `private/<profile>/input.yaml` as you go (edit the file, keep
+the comments). Don't invent numbers — if unsure, ask again or leave a clear `TODO`.
 
 ## Then run it
 1. Build + validate locally and against the portal:
-   `python -m itr_auto.cli --validate`
+   `python -m itr_auto.cli -p <profile> --validate`
    - If it needs a cookie, walk them through **README → "Getting your session
      cookie"** (F12 → Network → copy the `/iec/itrweb/` request's cookie into
-     `private/.env`).
+     `private/<profile>/.env`).
    - Fix any **blocking (Cat-A)** errors it reports (consult
      `docs/ISSUES_AND_FIXES.md`); advisory (Cat-B) ones are usually fine.
 2. When there are **0 blocking errors**, confirm with the user, then save the
-   draft: `python -m itr_auto.cli --send`.
+   draft: `python -m itr_auto.cli -p <profile> --send`. After they submit + e-Verify
+   in the browser, save the downloaded ITR-V acknowledgement (ACK*.pdf) into
+   `private/<profile>/submissions/`.
 3. Tell them the finishing steps in the browser (forward only): **log in →
    Resume filing → Preview → Proceed to Validate → Submit → e-Verify** — and that
    they must **review every figure themselves** before submitting.

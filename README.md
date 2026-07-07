@@ -35,12 +35,12 @@ authenticated by your browser **session cookie**.
 Rather than hand-write hundreds of ITR-3 fields, the tool:
 
 ```
-  private/base_draft.json   (your portal-prefilled personal info + AIS salary/interest)
-  private/input.yaml        (your computed business / F&O / capital-gains figures)
-  itr_auto/data/…catalog    (the standard ITR-3 schedule list)
+  private/<profile>/base_draft.json  (portal-prefilled personal info + AIS salary/interest)
+  private/<profile>/input.yaml       (computed business / F&O / capital-gains figures)
+  itr_auto/data/…catalog             (the standard ITR-3 schedule list)
             │  overlay + schema/business fixes + validate
             ▼
-       out/payload.json  ──▶  save/wzrd  ──▶  draft on your account
+  private/<profile>/out/payload.json  ──▶  save/wzrd  ──▶  draft on your account
 ```
 
 Everything personal lives in the git-ignored **`private/`** folder. The committed
@@ -56,21 +56,24 @@ code contains **no personal data**.
 pip install -r requirements.txt
 ```
 
-**2. Create your private config:**
+**2. Create a profile** — one folder per person (snake_case name). This tool is
+multi-user; you can add as many profiles as you like and they never mix.
 
 ```bash
-cp .env.example private/.env
-cp private/input.example.yaml private/input.yaml
+name=your_name                                    # e.g. navpreet_singh_devpuri
+mkdir -p "private/$name/documents" "private/$name/submissions"
+cp .env.example        "private/$name/.env"
+cp private/input.example.yaml "private/$name/input.yaml"
 ```
 
-Edit `private/.env` (PAN, assessment year, and later the cookie) and fill
-`private/input.yaml` with your numbers — see **[docs/DOCUMENTS_NEEDED.md](docs/DOCUMENTS_NEEDED.md)**
+Edit `private/$name/.env` (PAN, and later the cookie) and fill
+`private/$name/input.yaml` with that person's numbers — see **[docs/DOCUMENTS_NEEDED.md](docs/DOCUMENTS_NEEDED.md)**
 for exactly which documents each field comes from, and
 **[docs/FILING_GUIDE.md](docs/FILING_GUIDE.md)** for what each field means.
 
-**3. Grab your base draft** (once): start a fresh ITR-3 on the portal so it
-pre-fills your personal info + AIS salary/interest, then save that draft as
-`private/base_draft.json`. Step-by-step in
+**3. Grab the base draft** (once per person): start a fresh ITR-3 on the portal
+so it pre-fills personal info + AIS salary/interest, then save that draft as
+`private/$name/base_draft.json`. Step-by-step in
 [docs/DOCUMENTS_NEEDED.md → "Your base draft"](docs/DOCUMENTS_NEEDED.md#your-base-draft).
 
 **4. Getting your session cookie** (needed for validate / save):
@@ -80,7 +83,7 @@ pre-fills your personal info + AIS salary/interest, then save that draft as
 3. Find a request to a URL containing **`/iec/itrweb/`** → right-click →
    **Copy → Copy as cURL**.
 4. From the pasted command, copy the entire string after **`-b '`** (the whole
-   cookie header) and paste it as `ITR_COOKIE=` in `private/.env`.
+   cookie header) and paste it as `ITR_COOKIE=` in `private/<profile>/.env`.
 
 > The token expires after a few minutes of inactivity. When you see HTTP
 > **401 / 403 / 440**, just re-capture it.
@@ -99,11 +102,15 @@ and runs the steps for you):
 Or run the CLI directly:
 
 ```bash
-python -m itr_auto.cli --build      # build out/payload.json from your YAML (no network)
-python -m itr_auto.cli --validate   # build + validate against the portal (needs cookie)
-python -m itr_auto.cli --send       # build + SAVE the draft to your account (needs cookie)
-python -m itr_auto.cli --view       # read back what the portal currently holds
+python -m itr_auto.cli --list-profiles       # list users under private/
+python -m itr_auto.cli -p NAME --build        # build payload.json from the YAML (no network)
+python -m itr_auto.cli -p NAME --validate     # build + validate against the portal (needs cookie)
+python -m itr_auto.cli -p NAME --send         # build + SAVE the draft to that account (needs cookie)
+python -m itr_auto.cli -p NAME --view         # read back what the portal currently holds
 ```
+
+`-p NAME` picks the profile (`private/NAME/`). With a **single** profile it's
+auto-selected, so you can drop `-p`. You can also export `ITR_PROFILE=NAME`.
 
 Then finish in the browser: **log in → Resume filing → Preview → Proceed to
 Validate → Submit → e-Verify**, moving forward only.
@@ -133,7 +140,7 @@ Validate → Submit → e-Verify**, moving forward only.
 itr-autopilot/
 ├── README.md
 ├── requirements.txt
-├── .env.example                 # copy to private/.env
+├── .env.example                 # copy to private/<profile>/.env
 ├── docs/
 │   ├── DOCUMENTS_NEEDED.md       # which statements/exports each field comes from
 │   ├── FILING_GUIDE.md           # how the ITR-3 is filled, schedule by schedule
@@ -147,12 +154,14 @@ itr-autopilot/
 │   └── data/confirmsch_catalog.json   # standard ITR-3 schedule catalog
 └── private/                      # YOUR data (git-ignored, except the 2 templates below)
     ├── README.md                 # (committed) what goes in this folder
-    ├── input.example.yaml        # (committed) template — copy to input.yaml
-    ├── input.yaml                # your real numbers
-    ├── .env                      # your PAN + session cookie
-    ├── base_draft.json           # your portal-prefilled base draft
-    ├── documents/                # your source statements (Form 16, broker, bank…)
-    └── out/                      # generated payloads
+    ├── input.example.yaml        # (committed) template — copy to <profile>/input.yaml
+    └── <profile>/                # one folder per user (snake_case), e.g. navpreet_singh_devpuri
+        ├── .env                  # that user's PAN + session cookie
+        ├── input.yaml            # that user's real numbers
+        ├── base_draft.json       # that user's portal-prefilled base draft
+        ├── documents/            # source statements (Form 16, broker, bank…)
+        ├── out/                  # generated payloads / API responses
+        └── submissions/          # uploaded JSON + ITR-V acknowledgement (ACK*.pdf)
 ```
 
 ---

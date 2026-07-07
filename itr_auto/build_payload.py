@@ -24,7 +24,6 @@ from . import complete, config, inputs
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = pathlib.Path(__file__).resolve().parent / "data"
-OUT = ROOT / "out"
 
 
 # --------------------------------------------------------------------------- #
@@ -135,23 +134,58 @@ def apply_depreciation(F, itr3):
 
 
 def apply_capital_gains(F, itr3):
+    """LTCG u/s 112A (listed equity / equity MF).
+
+    The portal computes the 112A gain from the per-scrip line items in
+    ``Schedule112A.Schedule112ADtls`` — if that array is empty it renders the
+    whole capital-gains schedule as 0. So we MUST emit at least one detail row.
+    Grandfathering (FMV as on 31-Jan-2018) only applies to lots bought on/before
+    31-Jan-2018; these were all bought later, so a single *consolidated* row is
+    valid (ISIN "INNOTREQUIRD").
+
+    IMPORTANT — AY 2026-27 schema change (this is why an API draft rendered 0):
+    the entire FY 2025-26 is after 23-Jul-2024, so the portal **removed** the
+    before/on-or-after-23-Jul split. Fields that existed last year now break the
+    AY26 UI binding and must NOT be sent:
+      * row:      ``ShareTransferredOnOrBefore``            (the old "1b" column)
+      * summary:  ``Balance112ABE`` / ``Balance112AAE`` / ``TotalBalance112A``
+      * Sch CG:   ``...TransferBE`` / ``...TransferAE`` / ``DeductionUs54F*``
+    We mirror exactly what the portal itself stores after a CSV upload: a trimmed
+    8-field summary, a 14-field row, and a 2-field ``SaleOfEquityShareUs112A``.
+    """
     if not F.LTCG_112A_SALE:
         return
+    sale, cost, gain = F.LTCG_112A_SALE, F.LTCG_112A_COST, F.LTCG_112A
     s = itr3.setdefault("Schedule112A", {})
+    s.clear()   # drop any last-year fields inherited from the base draft
     s.update({
-        "SaleValue112A": F.LTCG_112A_SALE, "CostAcqWithoutIndx112A": F.LTCG_112A_COST,
-        "AcquisitionCost112A": F.LTCG_112A_COST, "Deductions112A": F.LTCG_112A_COST,
-        "Balance112A": F.LTCG_112A, "LTCGBeforelowerB1B2112A": F.LTCG_112A,
-        "FairMktValueCapAst112A": 0, "ExpExclCnctTransfer112A": 0,
+        "SaleValue112A": sale, "CostAcqWithoutIndx112A": cost, "AcquisitionCost112A": cost,
+        "Deductions112A": cost, "Balance112A": gain,
+        "LTCGBeforelowerB1B2112A": 0, "FairMktValueCapAst112A": 0, "ExpExclCnctTransfer112A": 0,
     })
+    s["Schedule112ADtls"] = [{
+        "ShareOnOrBefore": "AE",              # acquired after 31-Jan-2018 (no grandfathering)
+        "ISINCode": "INNOTREQUIRD", "ShareUnitName": "CONSOLIDATED",
+        "NumSharesUnits": 0, "SalePricePerShareUnit": 0,
+        "TotSaleValue": sale, "CostAcqWithoutIndx": cost, "AcquisitionCost": cost,
+        "LTCGBeforelower6and11": 0, "FairMktValuePerShareunit": 0,
+        "TotFairMktValueCapAst": 0, "ExpExclCnctTransfer": 0,
+        "TotalDeductions": cost, "Balance": gain,
+    }]
     cg = itr3.setdefault("ScheduleCGFor23", {})
     lt = cg.setdefault("LongTermCapGain23", {})
-    lt["SaleOfEquityShareUs112A"] = {"BalanceCG": F.LTCG_112A, "CapgainonAssets": F.LTCG_112A}
-    lt["TotalLTCG"] = F.LTCG_112A
+    lt["SaleOfEquityShareUs112A"] = {"BalanceCG": gain, "CapgainonAssets": gain}
+    lt["TotalLTCG"] = gain
     cg.setdefault("CurrYrLosses", {})["InLtcg12_5Per"] = {
-        "CurrYearIncome": F.LTCG_112A, "CurrYrCapGain": F.LTCG_112A}
-    cg["SumOfCGIncm"] = F.LTCG_112A
-    cg["TotScheduleCGFor23"] = F.LTCG_112A
+        "CurrYearIncome": gain, "CurrYrCapGain": gain}
+    cg["SumOfCGIncm"] = gain
+    cg["TotScheduleCGFor23"] = gain
+    # Quarter-wise accrual (drives 234C only; tax on this LTCG is nil within the
+    # 1.25L exemption, so the quarter has no tax effect).
+    date_range = {"Upto15Of6": 0, "Upto15Of9": 0, "Up16Of9To15Of12": 0,
+                  "Up16Of12To15Of3": 0, "Up16Of3To31Of3": 0}
+    date_range[F.LTCG_112A_QUARTER] = gain
+    cg.setdefault("AccruOrRecOfCG", {})["LongTermUnder12_5Per"] = {"DateRange": date_range}
 
 
 def apply_cfl_brought_forward(F, itr3):
@@ -243,7 +277,7 @@ def build(F=None, base_path=None) -> dict:
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
+    OUT = config.out_dir()
     F = inputs.load_figures(config.load_env()["ITR_INPUT"])
     body = build(F)
     (OUT / "payload.json").write_text(json.dumps(body, separators=(",", ":")))

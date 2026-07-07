@@ -58,9 +58,16 @@ depreciation:
     - {name: "Mobile phone",      wdv_open: 60000,  rate: 15}
 
 # Long-term capital gains on listed shares / equity MF (Section 112A).
+# From your broker's "Tax P&L" / capital-gains statement: sum the long-term SELL
+# values and BUY values. LTCG = sale − cost. Below ₹1.25L it is tax-free.
+# NOTE: if you have a current-year business/F&O loss, reporting this LTCG lets the
+# portal set the loss off against it (Sch CYLA), which REDUCES your carried-forward
+# loss by the LTCG amount (no current-year tax change). Still report it — the sale
+# is in your AIS. See docs/ISSUES_AND_FIXES.md.
 capital_gains_112A:
   sale_value: 120000
   cost: 100000                      # LTCG below ₹1.25L is exempt anyway
+  gain_quarter: q4                  # quarter the net gain accrued: q1..q5 (234C only)
 
 # Interest + dividend (usually pre-filled from AIS; used for cross-check).
 other_sources:

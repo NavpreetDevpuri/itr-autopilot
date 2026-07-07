@@ -1,7 +1,8 @@
 # ─── NEVER COMMIT ANYTHING PERSONAL ───────────────────────────────────────
-# All your REAL data lives in private/ and is ignored — EXCEPT the README and the
-# example input template, which stay in the repo so a fresh clone is self-explanatory.
-# Your real files (input.yaml, .env, base_draft.json, documents/) are never committed.
+# All REAL data lives in per-user profile folders under private/<profile>/ and is
+# ignored — EXCEPT this README and the example input template, which stay in the
+# repo so a fresh clone is self-explanatory. Every profile's .env, input.yaml,
+# base_draft.json, documents/, out/ and submissions/ (incl. ACK*.pdf) are ignored.
 private/*
 !private/README.md
 !private/input.example.yaml

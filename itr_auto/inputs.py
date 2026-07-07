@@ -30,6 +30,16 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 TURNOVER_RANGES = {"Nil", "UptoOneCr", "Upto10CR", "Abv10CR"}
 CASH_PCT = {"Upto5Per", "Abv5Per"}
 
+# Quarter of accrual for the CG "accrual/receipt" table (used only for 234C).
+# Maps a friendly q1..q5 to the portal's DateRange keys.
+QUARTER_KEYS = {
+    "q1": "Upto15Of6",          # up to 15 Jun
+    "q2": "Upto15Of9",          # 16 Jun - 15 Sep
+    "q3": "Up16Of9To15Of12",    # 16 Sep - 15 Dec
+    "q4": "Up16Of12To15Of3",    # 16 Dec - 15 Mar
+    "q5": "Up16Of3To31Of3",     # 16 Mar - 31 Mar
+}
+
 
 class InputError(SystemExit):
     """Raised (as a clean exit) when the YAML fails validation."""
@@ -40,7 +50,8 @@ def _resolve_path(path=None) -> pathlib.Path:
         return pathlib.Path(path)
     if os.environ.get("ITR_INPUT"):
         return pathlib.Path(os.environ["ITR_INPUT"])
-    return ROOT / "private" / "input.yaml"
+    from . import config   # local import avoids any import-order surprises
+    return config.profile_dir(config.resolve_profile()) / "input.yaml"
 
 
 def load(path=None) -> dict:
@@ -48,7 +59,7 @@ def load(path=None) -> dict:
     if not p.exists():
         raise InputError(
             f"Input file not found: {p}\n"
-            "Copy private/input.example.yaml to private/input.yaml and fill in your numbers.")
+            f"Create it, e.g.:  cp private/input.example.yaml {p}")
     data = yaml.safe_load(p.read_text()) or {}
     validate(data)
     return data
@@ -100,6 +111,16 @@ def validate(d: dict) -> None:
              f"depreciation block {blk.get('name')!r}: rate must be a percent in (0,100].")
         need((blk.get("wdv_open", 0) or 0) >= 0,
              f"depreciation block {blk.get('name')!r}: wdv_open cannot be negative.")
+
+    cg = d.get("capital_gains_112A")
+    if cg:
+        sale = cg.get("sale_value", 0) or 0
+        cost = cg.get("cost", 0) or 0
+        need(sale > 0, "capital_gains_112A.sale_value must be > 0 if the section is present.")
+        need(cost >= 0, "capital_gains_112A.cost cannot be negative.")
+        q = cg.get("gain_quarter")
+        need(q is None or str(q).lower() in QUARTER_KEYS,
+             "capital_gains_112A.gain_quarter must be one of q1..q5 (quarter the net LTCG accrued).")
 
     bs = d.get("balance_sheet_no_books")
     if prof or fno:
@@ -188,10 +209,12 @@ def resolve(d: dict) -> SimpleNamespace:
     reg_pl = commodity - abs(fno_pl) - fno_charges - dep_total
     pgbp_net = presumptive + reg_pl
 
-    # --- capital gains 112A ---
+    # --- capital gains 112A (equity/EOF LTCG; FY25-26 => all at 12.5% "AE") ---
     cg_sale = cg.get("sale_value", 0) or 0
     cg_cost = cg.get("cost", 0) or 0
     ltcg = cg_sale - cg_cost
+    cg_quarter = QUARTER_KEYS.get(str(cg.get("gain_quarter", "q4")).lower(),
+                                  QUARTER_KEYS["q4"])
 
     # --- other sources ---
     int_savings = os_.get("savings_interest", 0) or 0
@@ -222,6 +245,7 @@ def resolve(d: dict) -> SimpleNamespace:
         PGBP_NET=pgbp_net,
         # capital gains
         LTCG_112A_SALE=cg_sale, LTCG_112A_COST=cg_cost, LTCG_112A=ltcg,
+        LTCG_112A_QUARTER=cg_quarter,
         # other sources
         INT_SAVINGS=int_savings, DIVIDEND=dividend, OS_TOTAL=os_total,
         # brought-forward loss
