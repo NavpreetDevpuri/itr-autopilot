@@ -1,0 +1,98 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# itr-autopilot — ITR-3 input (EXAMPLE with made-up numbers)
+#
+# Copy this to  private/input.yaml  and replace with YOUR figures:
+#     cp inputs/example.yaml private/input.yaml
+#
+# This example models a common case: a salaried person who ALSO freelances
+# (presumptive u/s 44ADA) and trades F&O at a loss, with a little LTCG and bank
+# interest. Delete sections that don't apply to you. Every rupee here should be
+# traceable to a document (see docs/DOCUMENTS_NEEDED.md).
+#
+# The scripts auto-compute anything derivable (e.g. 44ADA presumptive = 50% of
+# receipts, depreciation = WDV × rate, LTCG = sale − cost) and validate the whole
+# thing against the portal before you save. Placeholder PAN below is not real.
+# ─────────────────────────────────────────────────────────────────────────────
+
+taxpayer:
+  pan: ABCDE1234F
+  assessment_year: "2026"                 # AY start year; FY 2025-26 -> 2026
+  business_commencement_date: "2023-05-25" # when your profession/business began
+  secondary_address_same_as_primary: true # true unless you keep a different address
+
+# Salary from Form 16 (Part B). The portal usually pre-fills this from AIS into
+# your base draft; the numbers here are used for your own cross-check + display.
+salary:
+  gross_17_1: 500000                # gross salary u/s 17(1)
+  standard_deduction: 75000         # u/s 16(ia) (fixed under the new regime)
+  # 10(10AA) leave-encashment exemption is allowed ONLY on retirement; while still
+  # employed it is fully taxable, so keep this 0 unless you actually retired.
+  leave_encashment_exempt_10_10AA: 0
+  tds: 12000                        # TDS deducted by employer (refundable if excess)
+  employer_name: EXAMPLE EMPLOYER PRIVATE LIMITED
+  employer_tan: ABCD12345E
+
+# Freelance / professional income under presumptive taxation (Section 44ADA).
+# You declare AT LEAST 50% of gross receipts as income; the script rounds 50% up.
+profession_44ADA:
+  gross_receipts: 4000000           # total professional receipts (all via bank)
+  # presumptive_income: 2000000     # OPTIONAL: declare MORE than 50% (never less)
+  businesses:                       # one row per client/agreement (name + ITR code)
+    - {name: "Freelance software services - Client A", code: "16019"}
+    - {name: "Freelance software services - Client B", code: "14001"}
+
+# F&O / intraday treated as a NORMAL (non-speculative) business. Booked via P&L:
+# the realised loss and all charges become expenses.
+fno_business:
+  net_pl: -2000000                  # realised F&O P&L (negative = loss)
+  charges: 400000                   # brokerage + STT + exchange + GST + stamp
+  commodity_net: 0                  # net commodity result, if any
+  turnover: 15000000                # absolute-profit turnover (for the audit test)
+  nature: {code: "13018", desc: "F&O trading"}
+
+# Depreciation on business assets (Section 32). One block per asset group; dep is
+# computed as WDV_open × rate%, and closing WDV = open − dep.
+depreciation:
+  blocks:
+    - {name: "Computer / Laptop", wdv_open: 100000, rate: 40}
+    - {name: "Mobile phone",      wdv_open: 60000,  rate: 15}
+
+# Long-term capital gains on listed shares / equity MF (Section 112A).
+capital_gains_112A:
+  sale_value: 120000
+  cost: 100000                      # LTCG below ₹1.25L is exempt anyway
+
+# Interest + dividend (usually pre-filled from AIS; used for cross-check).
+other_sources:
+  savings_interest: 7000
+  dividend: 800
+
+# Business loss carried in from an earlier year (from that year's ITR).
+brought_forward_loss:
+  amount: 50000
+  origin_ay: "2024-25"
+  return_filing_date: "2024-07-17"
+
+# "No books of accounts" closing balances as on 31-Mar of the FY. Pure disclosure,
+# no tax effect — BUT cash_and_bank MUST be > 0 (read it off your bank statements),
+# otherwise the portal drops the block and the presumptive check fails.
+balance_sheet_no_books:
+  cash_and_bank: 35000              # total closing balance across all bank accounts
+  sundry_debtors: 0
+  sundry_creditors: 0
+  stock_in_trade: 0
+
+# All active bank accounts. Mark exactly one refund: true (where a refund is paid).
+banks:
+  - {account_no: "111111111111", ifsc: ABCD0123456, name: EXAMPLE BANK LIMITED,   type: SB, refund: true}
+  - {account_no: "222222222222", ifsc: WXYZ0987654, name: ANOTHER BANK LIMITED,    type: SB, refund: false}
+
+# Audit / Part-A answers.
+audit:
+  liable_44AA: true                 # books required (e.g. F&O turnover over threshold)
+  liable_44AB: false                # tax audit? usually no if fully digital/presumptive
+  liable_92E: false                 # international transactions? usually no
+  income_declared_only_presumptive: false  # false: F&O is normal business, not only-presumptive
+  turnover_range: Upto10CR          # Nil | UptoOneCr | Upto10CR | Abv10CR
+  cash_receipts_pct: Upto5Per       # Upto5Per | Abv5Per  (<=5% cash supports no-audit)
+  cash_payments_pct: Upto5Per

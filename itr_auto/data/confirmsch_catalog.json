@@ -1,0 +1,702 @@
+{
+ "scheduleSelection": [
+  {
+   "CategoryName": "General",
+   "selectAllFlag": false,
+   "TotalSelected": 1,
+   "child": [
+    {
+     "scheduleId": "PartAGen",
+     "title": "Schedule Part A - General Information",
+     "desc": "Details of personal information and filing status",
+     "symbolText": "Part A-Gen",
+     "isSelected": true,
+     "isMandatory": true,
+     "RoutePath": "parta_gen",
+     "isConfirmed": false,
+     "SeqId": 1
+    },
+    {
+     "scheduleId": "Schedule5A2014",
+     "title": "Schedule Governed by Portuguese Civil Code",
+     "desc": "Details of Income governed by special provisions of Portuguese Civil Code",
+     "symbolText": "Sch 5A",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule5a2014",
+     "isConfirmed": false,
+     "SeqId": 2
+    }
+   ]
+  },
+  {
+   "CategoryName": "Income",
+   "selectAllFlag": false,
+   "TotalSelected": 0,
+   "child": [
+    {
+     "scheduleId": "ScheduleS",
+     "title": "Schedule Salary",
+     "desc": "Details of salary income",
+     "symbolText": "S",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedules",
+     "isConfirmed": false,
+     "SeqId": 10
+    },
+    {
+     "scheduleId": "ScheduleHP",
+     "title": "Schedule House Property",
+     "desc": "Details of house property owned / co-owned",
+     "symbolText": "HP",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedulehp",
+     "isConfirmed": false,
+     "SeqId": 11
+    },
+    {
+     "scheduleId": "ScheduleCGFor23",
+     "title": "Schedule Capital Gains",
+     "desc": "Details of capital asset transferred",
+     "symbolText": "CG",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedulecgfor23",
+     "isConfirmed": false,
+     "SeqId": 17
+    },
+    {
+     "scheduleId": "Schedule112A",
+     "title": "Schedule 112A",
+     "desc": "Details of long-term capital gain on sale of specified securities covered under Section 112A",
+     "symbolText": "112A",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule112a",
+     "isConfirmed": false,
+     "SeqId": 18
+    },
+    {
+     "scheduleId": "Schedule115AD",
+     "title": "Schedule 115AD(1)(iii) provision",
+     "desc": "Details of long-term capital gain on sale of specified securities covered under Section 115AD",
+     "symbolText": "115AD",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule115ad",
+     "isConfirmed": false,
+     "SeqId": 19
+    },
+    {
+     "scheduleId": "ScheduleVDA",
+     "title": "Schedule VDA",
+     "desc": "Income from transfer of Virtual Digital Assets",
+     "symbolText": "VDA",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedulevda",
+     "isConfirmed": false,
+     "SeqId": 20
+    },
+    {
+     "scheduleId": "ScheduleOS",
+     "title": "Schedule Other Sources",
+     "desc": "Details of interest, dividend or any other special income",
+     "symbolText": "OS",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "scheduleos",
+     "isConfirmed": false,
+     "SeqId": 21
+    },
+    {
+     "scheduleId": "ScheduleSPI",
+     "title": "Schedule Specified Person's Income",
+     "desc": "Income of specified persons (spouse, minor child etc.) includable in income of the assessee as per section 64",
+     "symbolText": "SPI",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedulespi",
+     "isConfirmed": false,
+     "SeqId": 39
+    },
+    {
+     "scheduleId": "ScheduleSI",
+     "title": "Schedule Special Income",
+     "desc": "Details of income which is taxable at special rates",
+     "symbolText": "SI",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedulesi",
+     "isConfirmed": false,
+     "SeqId": 38
+    },
+    {
+     "scheduleId": "ScheduleIF",
+     "title": "Schedule Income From Partnership Firms",
+     "desc": "Information regarding partnership firms in which you are partner anytime during the previous year",
+     "symbolText": "IF",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "scheduleif",
+     "isConfirmed": false,
+     "SeqId": 40
+    },
+    {
+     "scheduleId": "ScheduleEI",
+     "title": "Schedule Exempt Income",
+     "desc": "Details of exempt income (income not to be included in total income)",
+     "symbolText": "EI",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "scheduleei",
+     "isConfirmed": false,
+     "SeqId": 41
+    },
+    {
+     "scheduleId": "SchedulePTI",
+     "title": "Schedule Pass Through Income",
+     "desc": "Pass through income details from business trust or investment fund as per section 115UA, 115UB",
+     "symbolText": "PTI",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedulepti",
+     "isConfirmed": false,
+     "SeqId": 42
+    },
+    {
+     "scheduleId": "ScheduleFSI",
+     "title": "Schedule Foreign Source Income",
+     "desc": "Details of Income  from outside India and tax relief (available only in case of resident)",
+     "symbolText": "FSI",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedulefsi",
+     "isConfirmed": false,
+     "SeqId": 44
+    },
+    {
+     "scheduleId": "ScheduleTR1",
+     "title": "Schedule Tax Relief under section 90, 90A or 91",
+     "desc": "Summary of tax relief claimed for taxes paid outside India",
+     "symbolText": "TR",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "scheduletr1",
+     "isConfirmed": false,
+     "SeqId": 45
+    }
+   ]
+  },
+  {
+   "CategoryName": "Business",
+   "selectAllFlag": false,
+   "TotalSelected": 3,
+   "child": [
+    {
+     "scheduleId": "PARTA_BS",
+     "title": "Schedule Balance Sheet",
+     "desc": "Details of balance sheet of the business or profession",
+     "symbolText": "PartA BS",
+     "isSelected": true,
+     "isMandatory": true,
+     "RoutePath": "parta_bs",
+     "isConfirmed": false,
+     "SeqId": 4
+    },
+    {
+     "scheduleId": "ManufacturingAccount",
+     "title": "Schedule Manufacturing Account",
+     "desc": "Details of manufacturing account of the business or profession",
+     "symbolText": "MA",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "manufacturingaccount",
+     "isConfirmed": false,
+     "SeqId": 5
+    },
+    {
+     "scheduleId": "TradingAccount",
+     "title": "Schedule Trading Account",
+     "desc": "Details of trading account of the business or profession",
+     "symbolText": "TA",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "tradingaccount",
+     "isConfirmed": false,
+     "SeqId": 6
+    },
+    {
+     "scheduleId": "PARTA_PL",
+     "title": "Schedule Profit And Loss Account",
+     "desc": "Details of profit and loss account of the business or profession",
+     "symbolText": "Part A P & L",
+     "isSelected": true,
+     "isMandatory": true,
+     "RoutePath": "parta_pl",
+     "isConfirmed": false,
+     "SeqId": 7
+    },
+    {
+     "scheduleId": "PARTA_OI",
+     "title": "Schedule Other Information For Business",
+     "desc": "Details of specific information relating to the business or profession\n(mandatory, if liable for audit under Section 44AB)",
+     "symbolText": "Part A OI",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "parta_oi",
+     "isConfirmed": false,
+     "SeqId": 8
+    },
+    {
+     "scheduleId": "PARTA_QD",
+     "title": "Schedule Quantative Details",
+     "desc": "Details of stock in the business (mandatory, if liable for audit under Section 44AB)",
+     "symbolText": "Part A QD",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "parta_qd",
+     "isConfirmed": false,
+     "SeqId": 9
+    },
+    {
+     "scheduleId": "ITR3ScheduleBP",
+     "title": "Schedule Income From Business Or Profession",
+     "desc": "Computattion of income from business or profession",
+     "symbolText": "BP",
+     "isSelected": true,
+     "isMandatory": true,
+     "RoutePath": "itr3schedulebp",
+     "isConfirmed": false,
+     "SeqId": 12
+    },
+    {
+     "scheduleId": "ScheduleESR",
+     "title": "Schedule Expenditure On Scientific Research",
+     "desc": "Details of expenditure incurred on scientific research",
+     "symbolText": "ESR",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "scheduleesr",
+     "isConfirmed": false,
+     "SeqId": 16
+    },
+    {
+     "scheduleId": "ScheduleICDS",
+     "title": "Schedule ICDS",
+     "desc": "Details of effect of Income Computation Disclosure Standards on profit",
+     "symbolText": "ICDS",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "scheduleicds",
+     "isConfirmed": false,
+     "SeqId": 26
+    },
+    {
+     "scheduleId": "ScheduleTPSA",
+     "title": "Schedule TPSA [Tax On Secondary Adjustment]",
+     "desc": "Details of tax on secondary adjustment as per Section 92CE(2A)",
+     "symbolText": "TPSA",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "scheduletpsa",
+     "isConfirmed": false,
+     "SeqId": 43
+    },
+    {
+     "scheduleId": "ScheduleGST",
+     "title": "Schedule GST",
+     "desc": "Details of turnover / gross receipts reposted under GST",
+     "symbolText": "GST",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedulegst",
+     "isConfirmed": false,
+     "SeqId": 48
+    }
+   ]
+  },
+  {
+   "CategoryName": "Depreciation",
+   "selectAllFlag": false,
+   "TotalSelected": 0,
+   "child": [
+    {
+     "scheduleId": "ScheduleDPM",
+     "title": "Schedule Depreciation on Plant and Machinery and Schedule Depreciation on Other Assets",
+     "desc": "Details of depreciation on plant and machinery and Details of depreciation on other assets",
+     "symbolText": "DPM & DOA",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "scheduledpmdoa",
+     "isConfirmed": false,
+     "SeqId": 13
+    },
+    {
+     "scheduleId": "ScheduleDEP",
+     "title": "Schedule Depreciation Summary",
+     "desc": "Summary of depreciation claimed",
+     "symbolText": "DEP",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "scheduledep",
+     "isConfirmed": false,
+     "SeqId": 14
+    },
+    {
+     "scheduleId": "ScheduleDCG",
+     "title": "Schedule Deemed Capital Gains On Depreciable Assets",
+     "desc": "Details of deemed capital gains on depreciable assets",
+     "symbolText": "DCG",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "scheduledcg",
+     "isConfirmed": false,
+     "SeqId": 15
+    },
+    {
+     "scheduleId": "ITR3ScheduleUD",
+     "title": "Schedule Unabsorbed Depreciation",
+     "desc": "Details of unabsorbed depreciation and allowance under Section 35(4)",
+     "symbolText": "UD",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "itr3scheduleud",
+     "isConfirmed": false,
+     "SeqId": 25
+    }
+   ]
+  },
+  {
+   "CategoryName": "Deduction",
+   "selectAllFlag": false,
+   "TotalSelected": 0,
+   "child": [
+    {
+     "scheduleId": "Schedule10AA",
+     "title": "Schedule Deduction under Section 10AA",
+     "desc": "Details of deduction claimed for under Section 10AA",
+     "symbolText": "10AA",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule10aa",
+     "isConfirmed": false,
+     "SeqId": 27
+    },
+    {
+     "scheduleId": "Schedule80G",
+     "title": "Schedule Deduction under Section 80G",
+     "desc": "Details of deduction claimed for donations to specified institutions under Section 80G",
+     "symbolText": "80G",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule80g",
+     "isConfirmed": false,
+     "SeqId": 28
+    },
+    {
+     "scheduleId": "Schedule80GGA",
+     "title": "Schedule Deduction under Section 80GGA",
+     "desc": "Details of deduction claimed for donations for scientific research or rural development",
+     "symbolText": "80GGA",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule80gga",
+     "isConfirmed": false,
+     "SeqId": 29
+    },
+    {
+     "scheduleId": "Schedule80RA",
+     "title": "Schedule Deduction For Donation Made To Research Associations",
+     "desc": "Details of deduction claimed under Sections 35(1)(ii) or 35(1)(iia) or 35(1)(iii) or 35(2AA)",
+     "symbolText": "RA",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule80ra",
+     "isConfirmed": false,
+     "SeqId": 31
+    },
+    {
+     "scheduleId": "Schedule80_IA",
+     "title": "Details of deduction claimed under Section 80IA",
+     "desc": "Details of deduction claimed under Section 80IA",
+     "symbolText": "80IA",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule80_ia",
+     "isConfirmed": false,
+     "SeqId": 32
+    },
+    {
+     "scheduleId": "Schedule80_IB",
+     "title": "Details of deduction claimed under Section 80IB",
+     "desc": "Details of deduction claimed under Section 80IB",
+     "symbolText": "80IB",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule80_ib",
+     "isConfirmed": false,
+     "SeqId": 33
+    },
+    {
+     "scheduleId": "Schedule80_IC",
+     "title": "Details of deduction claimed under Section 80IC",
+     "desc": "Details of deduction claimed under Section 80IC",
+     "symbolText": "80IE",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule80_ic",
+     "isConfirmed": false,
+     "SeqId": 34
+    },
+    {
+     "scheduleId": "Schedule80D",
+     "title": "Schedule Deduction under Section 80D",
+     "desc": "Schedule VI-A is also required to be filled along with Schedule 80D",
+     "symbolText": "80D",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule80d",
+     "isConfirmed": false,
+     "SeqId": 30
+    },
+    {
+     "scheduleId": "Schedule80C",
+     "title": "Schedule Deduction under Section 80C",
+     "desc": "Deduction in respect of life insurance premia, deferred annuity, contributions to provident fund etc. under section 80C",
+     "symbolText": "80C",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule80c",
+     "isConfirmed": false,
+     "SeqId": 35
+    },
+    {
+     "scheduleId": "Schedule80E",
+     "title": "Schedule Deduction under Section 80E",
+     "desc": "Interest on loan taken for higher education",
+     "symbolText": "80E",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule80e",
+     "isConfirmed": false,
+     "SeqId": 36
+    },
+    {
+     "scheduleId": "Schedule80EE",
+     "title": "Schedule Deduction under Section 80EE",
+     "desc": "Interest on loan taken for residential house property",
+     "symbolText": "80EE",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule80ee",
+     "isConfirmed": false,
+     "SeqId": 37
+    },
+    {
+     "scheduleId": "Schedule80EEA",
+     "title": "Schedule Deduction under Section 80EEA",
+     "desc": "Deduction in respect of interest on loan taken for certain house property",
+     "symbolText": "80EEA",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule80eea",
+     "isConfirmed": false,
+     "SeqId": 38
+    },
+    {
+     "scheduleId": "Schedule80EEB",
+     "title": "Schedule Deduction under Section 80EEB",
+     "desc": "Deduction in respect of interest Paid on purchase of electric vehicle",
+     "symbolText": "80EEB",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule80eeb",
+     "isConfirmed": false,
+     "SeqId": 39
+    },
+    {
+     "scheduleId": "Schedule80U",
+     "title": "Schedule Deduction under Section 80U",
+     "desc": "Details of deduction in case of a person with disability under Section 80U",
+     "symbolText": "80U",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule80u",
+     "isConfirmed": false,
+     "SeqId": 40
+    },
+    {
+     "scheduleId": "Schedule80DD",
+     "title": "Schedule Deduction under Section 80DD",
+     "desc": "Details of deduction in respect of maintenance including medical treatment of a dependent who is a person with disability.",
+     "symbolText": "80DD",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule80dd",
+     "isConfirmed": false,
+     "SeqId": 41
+    },
+    {
+     "scheduleId": "Schedule80GGC",
+     "title": "Schedule Deduction under Section 80GGC",
+     "desc": "Details of contribution made to political parties",
+     "symbolText": "80GGC",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedule80ggc",
+     "isConfirmed": false,
+     "SeqId": 42
+    },
+    {
+     "scheduleId": "ScheduleVIA",
+     "title": "Schedule Deductions under Chapter VI-A",
+     "desc": "Details of deductions claimed under Chapter VI-A such as 80C, 80CCD, 80E, etc",
+     "symbolText": "VI-A",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedulevia",
+     "isConfirmed": false,
+     "SeqId": 40
+    }
+   ]
+  },
+  {
+   "CategoryName": "Tax",
+   "selectAllFlag": false,
+   "TotalSelected": 2,
+   "child": [
+    {
+     "scheduleId": "PartB_TI",
+     "title": "Schedule Computation Of Income",
+     "desc": "Computation of total Income",
+     "symbolText": "Part B TI",
+     "isSelected": true,
+     "isMandatory": true,
+     "RoutePath": "partb_ti",
+     "isConfirmed": false,
+     "SeqId": 50
+    },
+    {
+     "scheduleId": "PartB_TTI",
+     "title": "Schedule Computation Of Tax",
+     "desc": "Computation of total income and tax",
+     "symbolText": "Part B TTI",
+     "isSelected": true,
+     "isMandatory": true,
+     "RoutePath": "partb_tti",
+     "isConfirmed": false,
+     "SeqId": 52
+    },
+    {
+     "scheduleId": "ScheduleIT",
+     "title": "Tax Paid",
+     "desc": "Details of Tax Deducted at Source from Salary, Tax collected at Source, payments of Self-Assessment Tax and Advance Tax",
+     "symbolText": "TP",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "taxpaid",
+     "isConfirmed": false,
+     "SeqId": 51
+    },
+    {
+     "scheduleId": "ScheduleESOP",
+     "title": "Schedule Tax deferred on ESOP",
+     "desc": "Information related to Tax deferred - relatable to income on perquisites referred in section 17(2)(vi) received from employer, being an eligible start-up referred to in section 80-IAC",
+     "symbolText": "ESOP",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "scheduleesop",
+     "isConfirmed": false,
+     "SeqId": 49
+    }
+   ]
+  },
+  {
+   "CategoryName": "Others",
+   "selectAllFlag": false,
+   "TotalSelected": 2,
+   "child": [
+    {
+     "scheduleId": "ScheduleCYLA",
+     "title": "Schedula Current Year Losses",
+     "desc": "Details of adjustment of current year losses",
+     "symbolText": "CYLA",
+     "isSelected": true,
+     "isMandatory": true,
+     "RoutePath": "schedulecyla",
+     "isConfirmed": false,
+     "SeqId": 22
+    },
+    {
+     "scheduleId": "ScheduleBFLA",
+     "title": "Schedule Brought Forward Losses",
+     "desc": "Details of past year losses to be brought forward",
+     "symbolText": "BFLA",
+     "isSelected": true,
+     "isMandatory": true,
+     "RoutePath": "schedulebfla",
+     "isConfirmed": false,
+     "SeqId": 23
+    },
+    {
+     "scheduleId": "ScheduleCFL",
+     "title": "Schedule Carried Forward Losses",
+     "desc": "Details of current year loss to be carried forward",
+     "symbolText": "CFL",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedulecfl",
+     "isConfirmed": false,
+     "SeqId": 24
+    },
+    {
+     "scheduleId": "ScheduleAMT",
+     "title": "Schedule Alternate Minimum Tax",
+     "desc": "Computation of Alternate Minimum Tax payable under section 115JC",
+     "symbolText": "AMT",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "scheduleamt",
+     "isConfirmed": false,
+     "SeqId": 36
+    },
+    {
+     "scheduleId": "ScheduleAMTC",
+     "title": "Schedule Alternate Minimum Tax Credit",
+     "desc": "Computation of Alternate Minimum Tax Credit payable under section 115JC",
+     "symbolText": "AMTC",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "scheduleamtc",
+     "isConfirmed": false,
+     "SeqId": 37
+    },
+    {
+     "scheduleId": "ScheduleFA",
+     "title": "Schedule Foreign Assets",
+     "desc": "Details of assets outside India",
+     "symbolText": "FA",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "schedulefa",
+     "isConfirmed": false,
+     "SeqId": 46
+    },
+    {
+     "scheduleId": "ScheduleAL",
+     "title": "Schedule Assets and Liabilities",
+     "desc": "Details of Assets and Liabilities if total income is more than INR 50 Lacs",
+     "symbolText": "AL",
+     "isSelected": false,
+     "isMandatory": false,
+     "RoutePath": "scheduleal",
+     "isConfirmed": false,
+     "SeqId": 47
+    }
+   ]
+  }
+ ]
+}

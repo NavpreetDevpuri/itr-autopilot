@@ -1,0 +1,47 @@
+# ─── NEVER COMMIT ANYTHING PERSONAL ───────────────────────────────────────
+# All your REAL data lives in private/ and is ignored — EXCEPT private/README.md,
+# which stays in the repo to explain what goes there. So a fresh clone shows an
+# empty, documented private/ folder; your real files are never committed.
+private/*
+!private/README.md
+
+# Session cookie / secrets. The COMMITTED template is .env.example (kept below).
+.env
+.env.*
+!.env.example
+
+# Generated payloads / API responses (contain your real ITR data)
+out/
+*.payload.json
+server_view.json
+validation_result.json
+
+# Belt-and-suspenders: personal artefacts even if dropped outside private/
+**/base_draft.json
+**/*_captured*.json
+**/orig_*.json
+**/ui_export*.json
+*.xlsx
+*.xls
+*.pdf
+*.csv
+
+# Portal front-end source dumps (copyrighted + may embed prefilled personal data)
+reference/site_source/
+reference/*.zip
+site_source/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+*.swp
+
+# NOTE: these ARE committed (templates / docs, no personal data):
+#   .env.example   inputs/example.yaml   docs/**   itr_auto/**   private/README.md

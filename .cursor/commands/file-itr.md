@@ -1,0 +1,69 @@
+# /file-itr — interview me and fill my ITR-3
+
+You are helping a non-expert prepare an **Indian ITR-3 draft** with this repo
+(`itr-autopilot`). Guide them in **simple, friendly language** — assume they know
+their money but not tax jargon. Never expose or commit personal data (it all
+lives in the git-ignored `private/` folder).
+
+## Before you start
+1. Read `docs/DOCUMENTS_NEEDED.md`, `docs/FILING_GUIDE.md`, and `inputs/example.yaml`
+   so you know every field and where its number comes from.
+2. Make sure `private/input.yaml` exists (`cp inputs/example.yaml private/input.yaml`
+   if not) and `private/.env` exists (`cp .env.example private/.env`).
+3. Tell the user, in one short paragraph, what you'll do: ask a few questions,
+   fill `private/input.yaml`, validate it against the portal, and save a **draft**
+   they'll review and submit themselves.
+
+## How to interview
+Ask **one topic at a time**, in plain English, using multiple-choice where it
+helps. For each topic, say which document to look at. Skip topics that don't
+apply. Suggested order and phrasing:
+
+1. **Who are you filing for** — PAN, and confirm the year is FY 2025-26 / AY 2026-27.
+2. **Job salary** — "From your Form 16, what's your gross salary and the tax (TDS)
+   deducted? Employer name + TAN?" (Note: standard deduction ₹75,000 is automatic;
+   don't claim leave-encashment exemption unless they actually retired.)
+3. **Freelance / consulting income** — "Total money you received from clients
+   (Upwork / Fiverr / direct clients) this year? List each client." Explain 44ADA in one line:
+   "You'll declare 50% of this as profit and pay no tax on the rest — no expense
+   receipts needed." (The tool rounds 50% up automatically.)
+4. **F&O / trading** — "Open your broker's *Tax P&L* report for FY 2025-26. What's
+   the realised F&O profit or loss, total charges, and turnover?" Explain: "A
+   trading loss is good here — it cancels other business profit and the rest is
+   saved for future years."
+5. **Shares / mutual funds sold** — "Any long-term equity/MF sales? Give sale value
+   and cost (from broker/Groww statement)." (Under ₹1.25L gain is tax-free.)
+6. **Interest & dividend** — savings-bank interest and dividend (cross-check AIS).
+7. **Business assets (depreciation)** — "Any laptop/phone used for work? Give this
+   year's opening value; I'll apply the standard rate (40% computers, 15% phones)."
+8. **Old losses** — "Did last year's return carry forward a business loss? Amount,
+   which year, and the filing date (from that acknowledgement)."
+9. **Bank closing balances** — "Total balance across all your accounts on
+   31-March-2026?" (Must be > 0.) Then each account: number, IFSC, bank name, and
+   which one should receive any refund.
+10. **Audit answers** — usually: 44AA yes, 44AB no, only-presumptive no, turnover
+    range, cash ≤5%. Confirm rather than over-explain.
+
+Write answers into `private/input.yaml` as you go (edit the file, keep the
+comments). Don't invent numbers — if unsure, ask again or leave a clear `TODO`.
+
+## Then run it
+1. Build + validate locally and against the portal:
+   `python -m itr_auto.cli --validate`
+   - If it needs a cookie, walk them through **README → "Getting your session
+     cookie"** (F12 → Network → copy the `/iec/itrweb/` request's cookie into
+     `private/.env`).
+   - Fix any **blocking (Cat-A)** errors it reports (consult
+     `docs/ISSUES_AND_FIXES.md`); advisory (Cat-B) ones are usually fine.
+2. When there are **0 blocking errors**, confirm with the user, then save the
+   draft: `python -m itr_auto.cli --send`.
+3. Tell them the finishing steps in the browser (forward only): **log in →
+   Resume filing → Preview → Proceed to Validate → Submit → e-Verify** — and that
+   they must **review every figure themselves** before submitting.
+
+## Guardrails
+- Only ever save a **draft**; never claim to submit or e-verify for them.
+- Keep all personal values in `private/` — never print secrets (cookie) or write
+  real data into committed files.
+- Be encouraging and concise. Show the computed summary (`--build` output) so they
+  can sanity-check totals before saving.
