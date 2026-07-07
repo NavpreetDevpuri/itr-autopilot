@@ -120,6 +120,10 @@ Validate → Submit → e-Verify**, moving forward only.
 - **"income is less than 50% of 62(i)"** — a 44ADA rule; the tool auto-rounds
   presumptive income *up* to 50%, so this shouldn't happen unless you set a manual
   `presumptive_income` below 50%.
+- **"Category of Defect B/D … you will be allowed to upload"** — these are
+  **non-blocking advisories**, not errors; you can Proceed To Verification. The
+  common dividend Sch-BP/Sch-OS one doesn't apply to this profile — see
+  [docs/ISSUES_AND_FIXES.md → section E](docs/ISSUES_AND_FIXES.md).
 
 ---
 

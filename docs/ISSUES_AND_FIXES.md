@@ -107,3 +107,24 @@ blocking, `errCtg "B"` = advisory. Fixes live in `itr_auto/complete.py`,
 - **Fix** (`validate.py`): by default send just the built `formJSON`; use
   `--raw <file>` to validate an **unmodified** portal download byte-for-byte
   (valid digest → real schema validation, no `Digest_Invalid` wall).
+
+## E. Non-blocking advisories (Category B/D) — safe to proceed
+
+At **upload-level validation** the portal may show *"Category of Defect B/D — You
+will be allowed to upload the return"*. These are **advisories, not errors** —
+you can click **Proceed To Verification**. The common one for this profile:
+
+### 16. "Dividend in Sch BP vs Sch OS consistency" (dividend advisory)
+- **Message**: *"If you are required to prepare/maintain books of account and
+  dividend income is reported in Profit & Loss Account, please ensure consistency
+  between amount of dividend income reduced in Sch. BP and dividend reported in
+  Sch OS. **Please ignore if not applicable.**"*
+- **Why it's not applicable here**: under 44ADA + F&O, dividend is **Income from
+  Other Sources**, not business income — so it is reported **only in Schedule OS**
+  (`DividendGross`) and is **not** in the P&L account (`CreditsToPL.OthIncome.
+  Dividends = 0`). There is nothing "reduced" in Sch BP to reconcile, so the
+  reminder does not apply.
+- **Action**: none. Proceeding is correct. Do **not** artificially add the
+  dividend to the P&L just to silence the message — that would be less accurate.
+  (The tool already keeps dividend out of the P&L and splits it quarter-wise in
+  Sch OS via `complete.fix_dividend_quarterly`.)
