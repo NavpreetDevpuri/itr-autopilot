@@ -2,7 +2,7 @@
 
 This explains what the tool puts where and why, for the **salaried + freelancer
 (44ADA) + F&O trader** profile. Numbers below are illustrative (from
-`inputs/example.yaml`), not anyone's real data.
+`private/input.example.yaml`), not anyone's real data.
 
 ## The tax strategy in one paragraph
 

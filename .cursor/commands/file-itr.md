@@ -6,9 +6,9 @@ their money but not tax jargon. Never expose or commit personal data (it all
 lives in the git-ignored `private/` folder).
 
 ## Before you start
-1. Read `docs/DOCUMENTS_NEEDED.md`, `docs/FILING_GUIDE.md`, and `inputs/example.yaml`
+1. Read `docs/DOCUMENTS_NEEDED.md`, `docs/FILING_GUIDE.md`, and `private/input.example.yaml`
    so you know every field and where its number comes from.
-2. Make sure `private/input.yaml` exists (`cp inputs/example.yaml private/input.yaml`
+2. Make sure `private/input.yaml` exists (`cp private/input.example.yaml private/input.yaml`
    if not) and `private/.env` exists (`cp .env.example private/.env`).
 3. Tell the user, in one short paragraph, what you'll do: ask a few questions,
    fill `private/input.yaml`, validate it against the portal, and save a **draft**

@@ -48,7 +48,7 @@ def load(path=None) -> dict:
     if not p.exists():
         raise InputError(
             f"Input file not found: {p}\n"
-            "Copy inputs/example.yaml to private/input.yaml and fill in your numbers.")
+            "Copy private/input.example.yaml to private/input.yaml and fill in your numbers.")
     data = yaml.safe_load(p.read_text()) or {}
     validate(data)
     return data

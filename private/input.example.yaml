@@ -2,7 +2,7 @@
 # itr-autopilot — ITR-3 input (EXAMPLE with made-up numbers)
 #
 # Copy this to  private/input.yaml  and replace with YOUR figures:
-#     cp inputs/example.yaml private/input.yaml
+#     cp private/input.example.yaml private/input.yaml
 #
 # This example models a common case: a salaried person who ALSO freelances
 # (presumptive u/s 44ADA) and trades F&O at a loss, with a little LTCG and bank

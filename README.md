@@ -60,7 +60,7 @@ pip install -r requirements.txt
 
 ```bash
 cp .env.example private/.env
-cp inputs/example.yaml private/input.yaml
+cp private/input.example.yaml private/input.yaml
 ```
 
 Edit `private/.env` (PAN, assessment year, and later the cookie) and fill
@@ -130,7 +130,6 @@ itr-autopilot/
 ├── README.md
 ├── requirements.txt
 ├── .env.example                 # copy to private/.env
-├── inputs/example.yaml          # copy to private/input.yaml
 ├── docs/
 │   ├── DOCUMENTS_NEEDED.md       # which statements/exports each field comes from
 │   ├── FILING_GUIDE.md           # how the ITR-3 is filled, schedule by schedule
@@ -142,8 +141,14 @@ itr-autopilot/
 │   ├── complete.py  schema + business-rule fixes
 │   ├── validate.py  save_draft.py  view_draft.py  config.py  cli.py
 │   └── data/confirmsch_catalog.json   # standard ITR-3 schedule catalog
-└── private/                      # git-ignored: YOUR data only
-    ├── .env  input.yaml  base_draft.json  out/
+└── private/                      # YOUR data (git-ignored, except the 2 templates below)
+    ├── README.md                 # (committed) what goes in this folder
+    ├── input.example.yaml        # (committed) template — copy to input.yaml
+    ├── input.yaml                # your real numbers
+    ├── .env                      # your PAN + session cookie
+    ├── base_draft.json           # your portal-prefilled base draft
+    ├── documents/                # your source statements (Form 16, broker, bank…)
+    └── out/                      # generated payloads
 ```
 
 ---

@@ -1,9 +1,10 @@
 # ─── NEVER COMMIT ANYTHING PERSONAL ───────────────────────────────────────
-# All your REAL data lives in private/ and is ignored — EXCEPT private/README.md,
-# which stays in the repo to explain what goes there. So a fresh clone shows an
-# empty, documented private/ folder; your real files are never committed.
+# All your REAL data lives in private/ and is ignored — EXCEPT the README and the
+# example input template, which stay in the repo so a fresh clone is self-explanatory.
+# Your real files (input.yaml, .env, base_draft.json, documents/) are never committed.
 private/*
 !private/README.md
+!private/input.example.yaml
 
 # Session cookie / secrets. The COMMITTED template is .env.example (kept below).
 .env
@@ -44,4 +45,4 @@ venv/
 *.swp
 
 # NOTE: these ARE committed (templates / docs, no personal data):
-#   .env.example   inputs/example.yaml   docs/**   itr_auto/**   private/README.md
+#   .env.example   private/input.example.yaml   docs/**   itr_auto/**   private/README.md

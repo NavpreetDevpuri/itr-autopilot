@@ -9,7 +9,8 @@ lives.
 ```
 private/
 ├── .env               # copy of .env.example with your PAN + session cookie
-├── input.yaml         # copy of inputs/example.yaml with your real numbers
+├── input.example.yaml # committed template (fake numbers) — copy it to input.yaml
+├── input.yaml         # your real numbers (git-ignored)
 ├── base_draft.json    # your portal-prefilled base draft (see docs/DOCUMENTS_NEEDED.md)
 ├── documents/         # drop your source statements here (also ignored)
 │   ├── Form16.pdf
@@ -23,7 +24,7 @@ private/
 
 ```bash
 cp ../.env.example .env
-cp ../inputs/example.yaml input.yaml
+cp input.example.yaml input.yaml
 mkdir -p documents
 ```
 
