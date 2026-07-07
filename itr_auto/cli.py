@@ -75,6 +75,9 @@ def main():
     g.add_argument("--validate", action="store_true", help="build + validate via the portal")
     g.add_argument("--send", action="store_true", help="build + SAVE the draft to your account")
     g.add_argument("--view", action="store_true", help="read back the current server draft")
+    g.add_argument("--capture-base", action="store_true",
+                   help="fetch the portal's prefilled draft and save it as this "
+                        "profile's base_draft.json (do this once per new profile)")
     args = ap.parse_args()
 
     if args.list_profiles:
@@ -84,6 +87,33 @@ def main():
 
     _select_profile(args.profile)
     out = config.out_dir()
+
+    if args.capture_base:
+        env = config.load_env()
+        base_path = pathlib.Path(env["ITR_BASE_JSON"])
+        status, text = view_draft.fetch()
+        print("HTTP", status)
+        try:
+            d = json.loads(text)
+        except json.JSONDecodeError:
+            print(text[:400])
+            print("\nNo draft to capture yet. On the portal: e-File -> Income Tax "
+                  "Returns -> File ITR -> AY 2026-27 -> ITR-3 -> Start, step through "
+                  "until the schedules load, Save once, then re-run --capture-base.")
+            return
+        base = d.get("formJSON", d if "ITR" in d else None)
+        if isinstance(base, str):
+            base = json.loads(base)
+        if not (isinstance(base, dict) and "ITR" in base):
+            print("Unexpected response shape; keys:", list(d.keys()))
+            (out / "server_draft.json").write_text(text)
+            print(f"Saved raw response to {out}/server_draft.json for inspection.")
+            return
+        base_path.write_text(json.dumps(base, ensure_ascii=False, indent=2))
+        forms = list(base["ITR"].keys())
+        print(f"[capture-base] wrote {base_path}  (ITR form: {', '.join(forms)})")
+        print("Next:  python -m itr_auto.cli -p", env.get("ITR_PROFILE", ""), "--validate")
+        return
 
     if args.view:
         status, text = view_draft.fetch()

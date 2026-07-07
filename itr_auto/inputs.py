@@ -27,7 +27,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAN_RE = re.compile(r"^[A-Z]{5}[0-9]{4}[A-Z]$")
 IFSC_RE = re.compile(r"^[A-Z]{4}0[A-Z0-9]{6}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-TURNOVER_RANGES = {"Nil", "UptoOneCr", "Upto10CR", "Abv10CR"}
+TURNOVER_RANGES = {"Nil", "Upto1CR", "Upto10CR", "Abv10CR"}
 CASH_PCT = {"Upto5Per", "Abv5Per"}
 
 # Quarter of accrual for the CG "accrual/receipt" table (used only for 234C).

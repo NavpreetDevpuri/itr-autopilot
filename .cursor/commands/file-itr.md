@@ -61,9 +61,26 @@ the comments). Don't invent numbers — if unsure, ask again or leave a clear `T
    draft: `python -m itr_auto.cli -p <profile> --send`. After they submit + e-Verify
    in the browser, save the downloaded ITR-V acknowledgement (ACK*.pdf) into
    `private/<profile>/submissions/`.
-3. Tell them the finishing steps in the browser (forward only): **log in →
-   Resume filing → Preview → Proceed to Validate → Submit → e-Verify** — and that
-   they must **review every figure themselves** before submitting.
+3. **The General-page flow (so the Personal Information answers actually show up)**:
+   the portal caches the draft in the browser, so after `--send` the **Personal
+   Information / Part A General** page may throw *"Category of Defect A"* with fields
+   blank (residential-status condition, A(19)(ai) due date, A19(I) Form 10IEA,
+   Portuguese 5A, 44AB audit, secondary address) even though they're in the saved
+   draft. The reliable fix is a forced clean reload: **log out → clear the e-filing
+   site's cache/site-data → `--send` (re-capture the cookie if 440) → log back in →
+   Resume filing.** The answers then load from the API draft (the tool sets them via
+   `complete.fix_filing_status_general`). If a field is still red, select it and
+   **Confirm** the section. Typical answers (resident individual, presumptive
+   professional, new regime, non-audit): secondary address = **Yes**; due date =
+   **31-Jul-2026**; residential condition = **in India ≥ 182 days**; A19(I) = **No**;
+   opt old regime = **No**; Portuguese 5A = **No**; 44AB = **No**. Ensure
+   `audit.turnover_range` is a valid enum (**`Upto1CR`** / `Upto10CR` / `Abv10CR` /
+   `Nil`) — an "a2i range of turnover — Please Enter Valid input" error means a bad
+   value. See `docs/ISSUES_AND_FIXES.md → #20–21`.
+4. Tell them the finishing steps in the browser (forward only): **log in →
+   Resume filing → [Confirm Personal Information] → Preview → Proceed to Validate →
+   Submit → e-Verify** — and that they must **review every figure themselves**
+   before submitting.
 
 ## Guardrails
 - Only ever save a **draft**; never claim to submit or e-verify for them.

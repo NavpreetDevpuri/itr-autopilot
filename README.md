@@ -115,11 +115,27 @@ auto-selected, so you can drop `-p`. You can also export `ITR_PROFILE=NAME`.
 Then finish in the browser: **log in → Resume filing → Preview → Proceed to
 Validate → Submit → e-Verify**, moving forward only.
 
+> **Making the General page load (important):** the portal caches the draft in your
+> browser, so a fresh `--send` may not show on the **Personal Information / Part A
+> General** page until the browser is forced to reload. The reliable flow is:
+> **log out → clear the e-filing site's cache/site-data → `--send` → log back in →
+> Resume filing.** The General answers then load straight from the API draft (the
+> tool fills them via `complete.fix_filing_status_general`). If any field is still
+> red, select it and **Confirm** the section. See
+> [docs/ISSUES_AND_FIXES.md → #20–21](docs/ISSUES_AND_FIXES.md). Everything else
+> (all income schedules + the tax computation) is filled for you.
+
 ---
 
 ## Troubleshooting
 
 - **HTTP 401 / 403 / 440** — session cookie expired; re-capture it (step 4 above).
+- **"Category of Defect A" on the General page** (residential condition, due date,
+  Form 10IEA, Portuguese 5A, 44AB, secondary address) — the browser cached a stale
+  draft. Fix with the flow: **log out → clear the site's cache → `--send` → log
+  back in → Resume filing** (the answers then load). The lone `a2i turnover range`
+  straggler was an enum bug (`Upto1CR`, not `UptoOneCr`) — now fixed. See
+  [docs/ISSUES_AND_FIXES.md → #20–21](docs/ISSUES_AND_FIXES.md).
 - **"Select Schedule" shows 0 schedules** — your return collapsed into the flat
   *validated* snapshot (which has no schedule list). Just `--send` again to
   restore the draft, then Resume. Full explanation in

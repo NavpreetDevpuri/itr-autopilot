@@ -51,6 +51,32 @@ def fix_secondary_address(itr3, F):
             pi.pop("AlternateAddress", None)
 
 
+def fix_filing_status_general(itr3, F):
+    """PartA_GEN1.FilingStatus: the mandatory 'General information' questions the
+    portal's UI enforces but the API validate does NOT. A base draft captured the
+    instant you start a return has these blank, so the website's 'Proceed to
+    Validate' throws 'please select' errors. Fill sensible, regime-correct defaults:
+
+      * ItrFilingDueDate           — A(19)(ai) due-date dropdown (non-audit 139(1))
+      * ConditionsResStatus '1'    — resident & ordinarily resident
+      * PortugeseCC5A 'N'          — not governed by the Portuguese Civil Code (5A)
+      * Form10IEAEarlierAYOldRegime / F10IEACurrAYOldRegime 'N' — staying in the
+        DEFAULT NEW regime (Form 10IEA is filed only to OPT the OLD regime).
+    """
+    fs = itr3.get("PartA_GEN1", {}).get("FilingStatus")
+    if not isinstance(fs, dict):
+        return
+    # Non-audit s.139(1) due date for the AY (portal dropdown value). AY26-27 = 31-Aug-2026.
+    due = {"2026": "2026-08-31"}.get(str(F.AY), f"{F.AY}-07-31")
+    fs.setdefault("ItrFilingDueDate", due)
+    if not fs.get("ConditionsResStatus"):
+        fs["ConditionsResStatus"] = "1"
+    if not fs.get("PortugeseCC5A"):        # hers arrives as "" -> set to "N"
+        fs["PortugeseCC5A"] = "N"
+    fs.setdefault("Form10IEAEarlierAYOldRegime", "N")
+    fs.setdefault("F10IEACurrAYOldRegime", "N")
+
+
 def fix_business_commencement(itr3, F):
     """PartA_GEN1: date of commencement is required once there's business income."""
     pi = itr3.get("PartA_GEN1", {}).get("PersonalInfo")
@@ -102,8 +128,8 @@ def fix_leave_encashment_allowance(itr3, F):
 
 
 FIXERS = [fix_stock_valuation, fix_salary, fix_audit_info, fix_secondary_address,
-          fix_business_commencement, fix_no_books_bs, fix_dividend_quarterly,
-          fix_leave_encashment_allowance]
+          fix_filing_status_general, fix_business_commencement, fix_no_books_bs,
+          fix_dividend_quarterly, fix_leave_encashment_allowance]
 
 
 def apply_fixes(complete_json, F):

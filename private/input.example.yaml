@@ -100,6 +100,6 @@ audit:
   liable_44AB: false                # tax audit? usually no if fully digital/presumptive
   liable_92E: false                 # international transactions? usually no
   income_declared_only_presumptive: false  # false: F&O is normal business, not only-presumptive
-  turnover_range: Upto10CR          # Nil | UptoOneCr | Upto10CR | Abv10CR
+  turnover_range: Upto10CR          # Nil | Upto1CR | Upto10CR | Abv10CR  (portal enums)
   cash_receipts_pct: Upto5Per       # Upto5Per | Abv5Per  (<=5% cash supports no-audit)
   cash_payments_pct: Upto5Per

@@ -16,9 +16,6 @@ import sys
 from . import config
 from .save_draft import post
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "out"
-
 
 def build_validate_body(itr_source: str | None = None, raw: bool = False) -> bytes:
     """validate/wzrd wants formData = the complete ITR JSON ({"ITR":{"ITR3":..}}).
@@ -28,7 +25,7 @@ def build_validate_body(itr_source: str | None = None, raw: bool = False) -> byt
       for an UNMODIFIED portal download — its CreationInfo.Digest is intact, so the
       server runs full schema validation instead of a Digest_Invalid wall.
     """
-    saved = json.loads((OUT / "payload.json").read_text())
+    saved = json.loads((config.out_dir() / "payload.json").read_text())
     if itr_source and raw:
         form_data = pathlib.Path(itr_source).read_text()
     elif itr_source:
@@ -49,7 +46,7 @@ def run(itr_source=None, raw=False):
     except json.JSONDecodeError:
         print("HTTP", status, text[:1500])
         return status, None
-    (OUT / "validation_result.json").write_text(json.dumps(data, indent=2, ensure_ascii=False))
+    (config.out_dir() / "validation_result.json").write_text(json.dumps(data, indent=2, ensure_ascii=False))
     return status, data
 
 

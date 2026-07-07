@@ -89,6 +89,46 @@ blocking, `errCtg "B"` = advisory. Fixes live in `itr_auto/complete.py`,
 - **Not a bug**: the portal always lists the full schedule catalogue and greys out
   the ones you didn't select. Nothing to fix.
 
+### 20. "Category of Defect A" on the General page — browser cache hides the API-saved draft
+- **Symptom**: after `--send`, "Proceed to Validate" shows *"Category of Defect A —
+  you will not be allowed to upload"* with several errors on the **Personal
+  Information / Part A General** page (residential-status **condition**, A(19)(ai)
+  due date, A19(I) Form 10IEA, Portuguese Civil Code 5A, 44AB audit, secondary
+  address) — **even though `--view` confirms all those values are in the saved
+  draft**, and reloading the same logged-in tab doesn't help.
+- **Cause**: the portal's Angular app keeps a **cached copy of the draft in the
+  browser**. If you API-save while a stale/blank copy is cached, the form renders
+  those fields blank and its front-end validation blocks the upload. It is **not**
+  that the API can't set them — the browser simply never reloaded them.
+- **Fix — the reliable flow** (this is the important part; it took a 6-error wall to
+  0):
+  1. In the portal, **log out**.
+  2. **Clear the browser cache / site data** for the e-filing site — so it can't
+     push a stale UI state back on the way out, and is forced to fetch fresh.
+  3. Run **`--send`** to sync the freshly-built draft (needs a valid cookie — grab a
+     new one after logging back in if you get HTTP 440).
+  4. **Log back in → Resume filing.** The General page now loads the API values.
+- **Fallback**: if a field is *still* blank/red, select it by hand and **Confirm**
+  the section. Typical answers (resident individual, presumptive professional, **new**
+  regime, non-audit): secondary address = **Yes**, due date = **31-Jul-2026**,
+  residential condition = **in India ≥ 182 days**, A19(I) = **No**, opt-old-regime =
+  **No**, Portuguese 5A = **No**, 44AB = **No**. `complete.fix_filing_status_general`
+  already writes these into the draft, so after the clear-cache flow they should load
+  pre-selected.
+
+### 21. a2i "range of total sales/turnover/gross receipts" — invalid enum (`UptoOneCr`)
+- **Symptom**: General-page error *"a2i. Please select the range of total
+  sales/turnover/gross receipts of business — Please Enter Valid input."* (the last
+  straggler after the #20 flow clears the rest).
+- **Cause**: `PartA_GEN2.AuditInfo.TotalSalesExcOneCr` is a **string enum**. The
+  portal's value for "≤ 1 crore" is **`Upto1CR`** (present in *every* portal-generated
+  base draft), but the tool used the invalid string **`UptoOneCr`**, and the audit
+  overlay wrote that over the portal's correct default → "Please Enter Valid input".
+  (Never hit before because the only prior profile used the `Upto10CR` range.)
+- **Fix**: `inputs.TURNOVER_RANGES` now uses `Upto1CR` (valid set: `Nil`, `Upto1CR`,
+  `Upto10CR`, `Abv10CR`); set `audit.turnover_range: Upto1CR` in the YAML for
+  receipts ≤ ₹1 crore.
+
 ## D. Session / transport issues
 
 ### 13. `[SSL: CERTIFICATE_VERIFY_FAILED]`
